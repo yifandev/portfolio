@@ -1,4 +1,3 @@
-// app/repositories/components/repository-list.tsx
 import {
   Card,
   CardContent,

@@ -1,5 +1,3 @@
-// app/repositories/page.tsx
-import { Suspense } from "react";
 import {
   Card,
   CardContent,
