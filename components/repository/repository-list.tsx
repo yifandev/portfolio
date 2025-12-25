@@ -8,6 +8,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Star, Eye, GitFork, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { LinkPreview } from "../ui/link-preview";
 
 async function fetchRepositories() {
   "use cache";
@@ -43,14 +45,14 @@ export default async function RepositoryList() {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <CardTitle className="text-lg">
-                    <a
+                    <Link
                       href={repo.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-primary transition-colors"
                     >
                       {repo.name}
-                    </a>
+                    </Link>
                   </CardTitle>
                   {repo.fork && (
                     <Badge variant="secondary" className="text-xs">
@@ -120,14 +122,10 @@ export default async function RepositoryList() {
               </div>
 
               <Button size="sm" variant="ghost" asChild>
-                <a
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <LinkPreview url={repo.html_url} className="flex items-center">
                   <ExternalLink className="h-4 w-4 mr-1" />
                   View
-                </a>
+                </LinkPreview>
               </Button>
             </div>
           </CardFooter>

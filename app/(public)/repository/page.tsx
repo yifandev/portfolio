@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Github, Code } from "lucide-react";
 import GitHubStats from "@/components/repository/github-stats";
 import RepositoryList from "@/components/repository/repository-list";
-import Link from "next/link";
 import UserProfile from "@/components/repository/user-profile";
 import ProfileSkeleton from "@/components/repository/profile-skeleton";
 import StatsSkeleton from "@/components/repository/stats-skeleton";
 import RepositoryListSkeleton from "@/components/repository/repo-list-skeleton";
+import { LinkPreview } from "@/components/ui/link-preview";
 
 export default async function RepositoryPage() {
   return (
@@ -26,14 +26,10 @@ export default async function RepositoryPage() {
               </p>
             </div>
             <Button variant="outline" size="icon" asChild>
-              <Link
-                href="https://github.com/yifandev"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <LinkPreview url="https://github.com/yifandev">
                 <Github className="h-5 w-5" />
                 <span className="sr-only">Visit GitHub Profile</span>
-              </Link>
+              </LinkPreview>
             </Button>
           </div>
         </header>

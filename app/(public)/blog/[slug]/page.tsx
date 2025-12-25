@@ -1,4 +1,3 @@
-// app/blog/[slug]/page.tsx
 import { notFound } from "next/navigation";
 import { cacheLife } from "next/cache";
 import {
@@ -24,11 +23,10 @@ import {
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import prisma from "@/prisma/db";
-import { formatDate } from "@/utils/format";
 import Link from "next/link";
 import BlogContentRenderer from "@/components/blog/blog-content-renderer";
 import RelatedPosts from "@/components/blog/related-posts";
-import { incrementBlogView } from "@/actions/blog-actions";
+import DateText from "@/components/DateText";
 
 interface BlogDetailPageProps {
   params: Promise<{
@@ -42,10 +40,10 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   cacheLife("hours");
 
   try {
-    // Unwrap params Promise
+    // Unwrap params Promise - INI ADALAH async operation yang valid
     const { slug } = await params;
 
-    // Ambil data blog berdasarkan slug
+    // Ambil data blog berdasarkan slug - INI JUGA async operation
     const blog = await prisma.blog.findUnique({
       where: {
         slug,
@@ -79,9 +77,6 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     if (!blog) {
       notFound();
     }
-
-    // Increment view count (async)
-    incrementBlogView(blog.id);
 
     // Ambil related posts berdasarkan kategori
     const relatedPosts = await prisma.blog.findMany({
@@ -185,7 +180,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
                   <div className="flex items-center gap-1">
                     <CalendarDays className="h-4 w-4" />
-                    <span>{formatDate(blog.createdAt)}</span>
+                    {/* formatDate menggunakan blog.createdAt dari database */}
+                    <DateText date={blog.updatedAt} />
                   </div>
                   <div className="flex items-center gap-1">
                     <Eye className="h-4 w-4" />
@@ -244,7 +240,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   {/* Updated Info */}
                   <div className="mt-12 pt-6 border-t">
                     <p className="text-sm text-muted-foreground">
-                      Last updated on {formatDate(blog.updatedAt)}
+                      Last updated on <DateText date={blog.updatedAt} />
                     </p>
                   </div>
                 </CardContent>
@@ -305,7 +301,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Published</span>
                     <span className="font-semibold">
-                      {formatDate(blog.createdAt)}
+                     <DateText date={blog.updatedAt} />
                     </span>
                   </div>
                   <Separator />
@@ -333,7 +329,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             </div>
           </div>
 
-          {/* Comments Section (Optional - bisa diimplementasi kemudian) */}
+          {/* Comments Section */}
           <div className="mt-16 pt-8 border-t">
             <Tabs defaultValue="comments" className="max-w-3xl mx-auto">
               <TabsList className="grid w-full grid-cols-2">

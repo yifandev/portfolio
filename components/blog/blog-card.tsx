@@ -10,9 +10,9 @@ import {
 import { CalendarDays, Clock, Eye, Tag } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { formatDate } from "@/utils/format";
 import Link from "next/link";
 import { Button } from "../ui/button";
+import DateText from "../DateText";
 
 // Komponen Blog Card yang reusable
 export default function BlogCard({ blog }: { blog: BlogPost }) {
@@ -54,7 +54,7 @@ export default function BlogCard({ blog }: { blog: BlogPost }) {
           </div>
           <div className="flex items-center text-sm text-muted-foreground">
             <CalendarDays className="h-4 w-4 mr-1" />
-            {formatDate(blog.createdAt)}
+            <DateText date={blog.createdAt} />
           </div>
         </div>
         <CardTitle className="mb-2 line-clamp-2 group-hover:text-primary transition-colors">

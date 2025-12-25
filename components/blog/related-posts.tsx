@@ -3,7 +3,7 @@ import { BlogPost } from "@/types/blogs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { CalendarDays } from "lucide-react";
-import { formatDate } from "@/utils/format";
+import DateText from "../DateText";
 
 interface RelatedPostsProps {
   posts: BlogPost[];
@@ -23,7 +23,7 @@ export default function RelatedPosts({ posts }: RelatedPostsProps) {
               </h4>
               <div className="flex items-center text-sm text-muted-foreground gap-2">
                 <CalendarDays className="h-3 w-3" />
-                <span>{formatDate(post.createdAt)}</span>
+                <DateText date={post.updatedAt} />
               </div>
             </CardContent>
           </Card>

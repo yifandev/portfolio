@@ -17,17 +17,11 @@ import {
   Code,
   Database,
 } from "lucide-react";
-import { formatDistanceToNow } from "date-fns";
-import { id } from "date-fns/locale";
 import Link from "next/link";
+import DateText from "../DateText";
 
 // Featured Project Card Component
 export default function FeaturedProjectCard({ project }: { project: any }) {
-  const formattedDate = formatDistanceToNow(new Date(project.createdAt), {
-    addSuffix: true,
-    locale: id,
-  });
-
   return (
     <Card className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-2 border-primary/20">
       <CardHeader className="pb-3">
@@ -84,7 +78,7 @@ export default function FeaturedProjectCard({ project }: { project: any }) {
         <div className="flex items-center justify-between text-sm text-muted-foreground">
           <div className="flex items-center gap-1">
             <CalendarDays className="h-4 w-4" />
-            <span>{formattedDate}</span>
+            <DateText date={project.updatedAt} />
           </div>
           <div className="flex items-center gap-1">
             {project.type === "FULLSTACK" ? (

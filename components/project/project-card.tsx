@@ -12,7 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Github, Star, Clock, Layers, Eye } from "lucide-react";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { ProjectCardProps } from "@/types/project";
-import { formatDate } from "@/utils/format";
+import DateText from "../DateText";
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
@@ -101,7 +101,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               </p>
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Clock className="h-3 w-3" />
-                <span>{formatDate(project.createdAt)}</span>
+                <DateText date={project.createdAt} />
               </div>
             </div>
           </div>
